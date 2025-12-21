@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luger-TR | MM2 Items</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif}
+body{background:#0b0b14;color:#fff}
+header{background:linear-gradient(90deg,#7f00ff,#e100ff);padding:25px;text-align:center;font-size:28px;font-weight:700}
+.container{padding:40px;max-width:1200px;margin:auto}
+.title{text-align:center;margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px}
+.card{background:#141423;border-radius:18px;padding:20px;text-align:center;box-shadow:0 0 20px rgba(225,0,255,.15);transition:.4s;position:relative}
+.card:hover{transform:translateY(-8px) scale(1.04);box-shadow:0 0 40px rgba(0,255,255,.8)}
+.card img{width:100%;max-height:180px;object-fit:contain;margin:15px 0;filter:drop-shadow(0 0 15px rgba(0,255,255,.6));transition:.4s}
+.card:hover img{transform:scale(1.1)}
+.badge{display:inline-block;padding:5px 12px;border-radius:12px;font-size:12px;margin:4px}
+.stock{background:#00ff99;color:#000}
+.out{background:#ff3b3b}
+.popular{background:#ffd700;color:#000}
+.price{font-size:20px;font-weight:600;margin:10px 0}
+.btn{padding:12px 25px;border-radius:30px;background:linear-gradient(90deg,#00c6ff,#0072ff);color:#fff;text-decoration:none;font-weight:600;display:inline-block;transition:.3s}
+.btn:hover{box-shadow:0 0 25px #00c6ff}
+.btn.disabled{background:#555;pointer-events:none}
+.filter{margin:5px;padding:8px 16px;border:none;border-radius:20px;background:linear-gradient(90deg,#ff00cc,#3333ff);color:#fff;cursor:pointer}
+.delivery{margin-top:15px;font-size:13px;color:#00ffcc;animation:pulse 1.5s infinite}
+@keyframes pulse{0%{opacity:.4}50%{opacity:1}100%{opacity:.4}}
+footer{margin-top:60px;padding:25px;text-align:center;color:#aaa;background:#0a0a12;font-size:14px}
+.review{background:#111;border-radius:12px;padding:15px;margin:10px 0}
+.lang{position:fixed;top:15px;right:15px;background:#222;padding:8px 14px;border-radius:20px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header>Luger-TR • MM2 Item Shop</header>
+
+<div class="container">
+  <div class="title">
+    <h2>🔥 MM2 Item Mağazası</h2>
+    <p>Hızlı teslimat • %100 güvenli • Discord üzerinden satış</p>
+    <div style="margin-top:15px;">
+      <button class="filter" onclick="filterItems('all')">Tümü</button>
+      <button class="filter" onclick="filterItems('godly')">Godly</button>
+      <button class="filter" onclick="filterItems('ancient')">Ancient</button>
+      <button class="filter" onclick="filterItems('set')">Set</button>
+    </div>
+  </div>
+
+  <div class="grid" id="items"></div>
+
+<script>
+// ===== ADMIN PANEL AYARLARI =====
+const ADMIN_PASSWORD = "DEGISTIR_BUNU"; // BURAYI DEĞİŞTİR
+
+function openAdmin() {
+  const pass = prompt("Admin şifresi:");
+  if (pass === ADMIN_PASSWORD) {
+    document.getElementById('admin').style.display = 'block';
+  } else {
+    alert('Yanlış şifre');
+  }
+}
+
+function addItem() {
+  const name = document.getElementById('aname').value;
+  const price = document.getElementById('aprice').value;
+  const image = document.getElementById('aimage').value;
+  const category = document.getElementById('acat').value;
+
+  items.unshift({
+    name,
+    category,
+    price,
+    image,
+    stock: true,
+    popular: false,
+    newItem: true
+  });
+  renderItems();
+}
+
+// ===== ITEM LİSTESİ =====
+let items = JSON.parse(localStorage.getItem('mm2_items')) || [
+  {
+    name: "Luger",
+    category: "godly",
+    price: "₺250",
+    image: "https://static.wikia.nocookie.net/murder-mystery-2/images/7/7f/Luger.png",
+    stock: true,
+    popular: true
+  },
+  {
+    name: "Chroma Darkbringer",
+    category: "ancient",
+    price: "₺420",
+    image: "https://static.wikia.nocookie.net/murder-mystery-2/images/4/4b/Chroma_Darkbringer.png",
+    stock: true,
+    popular: false
+  },
+  {
+    name: "Icewing",
+    category: "godly",
+    price: "₺150",
+    image: "https://static.wikia.nocookie.net/murder-mystery-2/images/0/0b/Icewing.png",
+    stock: false,
+    popular: false
+  },
+  {
+    name: "Rainbow Set",
+    category: "set",
+    price: "₺700",
+    image: "https://static.wikia.nocookie.net/murder-mystery-2/images/9/9e/Rainbow_Set.png",
+    stock: true,
+    popular: true
+  }
+];
+
+const container = document.getElementById('items');
+
+function saveItems(){
+  localStorage.setItem('mm2_items', JSON.stringify(items));
+}
+
+function renderItems(){
+  container.innerHTML = '';
+  items.forEach(item => {
+
+items.forEach(item => {
+  const card = document.createElement('div');
+  card.className = `card ${item.category}`;
+
+  card.innerHTML = `
+    ${item.popular ? '<span class="badge popular">🔥 Popüler</span>' : ''}
+    <span class="badge ${item.stock ? 'stock' : 'out'}">${item.stock ? 'Stokta' : 'Tükendi'}</span>
+    <img src="${item.image}" alt="${item.name}">
+    <h3>${item.name}</h3>
+    <div class="price">${item.price}</div>
+    ${item.stock ? '<div class="delivery">🚀 Teslimat: 5 dakika</div>' : ''}
+    ${item.stock ? `<a class="btn" href="https://discord.gg/ZyKBWK3U" target="_blank">Satın Al</a>` : '<a class="btn disabled">Stok Yok</a>'}
+  `;
+
+  container.appendChild(card);
+  });
+}
+
+// ===== FLASH SALE AYARI =====
+let salePercent = 20; // %20 indirim
+let saleEnd = new Date().getTime() + 3600 * 1000; // 1 saat
+
+function applyPrice(price){
+  if(salePercent<=0) return price;
+  const num = parseInt(price.replace(/[^0-9]/g,''));
+  const discounted = Math.floor(num - (num * salePercent / 100));
+  return `₺${discounted} (-%${salePercent})`;
+}
+
+setInterval(()=>{
+  if(Date.now() > saleEnd){ salePercent = 0; }
+},1000);
+  if(item.newItem){
+    const badge = document.createElement('span');
+    badge.className = 'badge popular';
+    badge.innerText = '🕒 Yeni';
+    card.prepend(badge);
+  }
+});
+</script>
+<div class="delivery">🚀 Teslimat: 5 dakika</div>
+<a class="btn" href="https://discord.gg/ZyKBWK3U" target="_blank">Satın Al</a>
+</div>
+
+<div class="card ancient">
+<span class="badge stock">Stokta</span>
+<img src="https://static.wikia.nocookie.net/murder-mystery-2/images/4/4b/Chroma_Darkbringer.png">
+<h3>Chroma Darkbringer</h3>
+<div class="price">₺420</div>
+<div class="delivery">🚀 Teslimat: 5 dakika</div>
+<a class="btn" href="https://discord.gg/ZyKBWK3U" target="_blank">Satın Al</a>
+</div>
+
+<div class="card godly">
+<span class="badge out">Tükendi</span>
+<img src="https://static.wikia.nocookie.net/murder-mystery-2/images/0/0b/Icewing.png">
+<h3>Icewing</h3>
+<div class="price">₺150</div>
+<a class="btn disabled">Stok Yok</a>
+</div>
+
+<div class="card set">
+<span class="badge popular">Set</span>
+<img src="https://static.wikia.nocookie.net/murder-mystery-2/images/9/9e/Rainbow_Set.png">
+<h3>Rainbow Set</h3>
+<div class="price">₺700</div>
+<div class="delivery">🚀 Teslimat: 5 dakika</div>
+<a class="btn" href="https://discord.gg/ZyKBWK3U" target="_blank">Satın Al</a>
+</div>
+
+</div>
+      <a class="btn" href="https://discord.gg/ZyKBWK3U" target="_blank">Stok Yok</a>
+    </div>
+      <a class="btn" href="https://discord.gg/ZyKBWK3U" target="_blank">Stok Yok</a>
+    </div>
+
+    <div class="card set">
+      <span class="badge popular">Set</span>
+      <img src="https://static.wikia.nocookie.net/murder-mystery-2/images/9/9e/Rainbow_Set.png" alt="Rainbow Set">
+      <h3>Rainbow Set</h3>
+      <div class="price">₺700</div>
+      <a class="btn" href="https://discord.gg/ZyKBWK3U" target="_blank">Satın Al</a>
+    </div>
+      <a class="btn" href="https://discord.gg/ZyKBWK3U" target="_blank">Satın Al</a>
+    </div>
+
+  </div>
+      <a class="btn" href="https://discord.gg/ZyKBWK3U" target="_blank">Satın Al</a>
+    </div>
+
+    <div class="card">
+      <img src="https://i.imgur.com/RPjK0Kz.png" alt="Chroma Darkbringer">
+      <h3>Chroma Darkbringer</h3>
+      <div class="price">₺420</div>
+      <a class="btn" href="https://discord.gg/ZyKBWK3U" target="_blank">Satın Al</a>
+    </div>
+
+    <div class="card">
+      <img src="https://i.imgur.com/h2WZ9Gv.png" alt="Icewing">
+      <h3>Icewing</h3>
+      <div class="price">₺150</div>
+      <a class="btn" href="https://discord.gg/ZyKBWK3U" target="_blank">Satın Al</a>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+<h3>⭐ Müşteri Yorumları</h3>
+<div class="review">"5 dakika içinde teslim edildi, güvenilir."</div>
+<div class="review">"Discord destek çok hızlı."</div>
+<div class="review">"Fiyatlar uygun, tavsiye ederim."</div>
+<br>
+© 2025 <b>Luger-TR</b> • MM2 Item Satışı • %100 Güvenli
+</footer>
+
+<button class="lang" onclick="openAdmin()">ADMIN</button>
+
+<div id="admin" style="display:none;position:fixed;top:20%;left:50%;transform:translateX(-50%);background:#111;padding:20px;border-radius:12px;width:300px;z-index:999;">
+<h3>Admin Panel</h3>
+<input id="aname" placeholder="Item adı" style="width:100%;margin:5px 0">
+<input id="aprice" placeholder="Fiyat" style="width:100%;margin:5px 0">
+<input id="aimage" placeholder="Görsel link" style="width:100%;margin:5px 0">
+<select id="acat" style="width:100%;margin:5px 0">
+<option value="godly">Godly</option>
+<option value="ancient">Ancient</option>
+<option value="set">Set</option>
+</select>
+<button class="btn" onclick="addItem()">Ekle</button>
+</div>
+
+<div class="lang" onclick="alert('EN sürümü yakında eklenecek')">TR / EN</div>
+
+<script>
+function filterItems(type) {
+  const cards = document.querySelectorAll('.card');
+  cards.forEach(card => {
+    card.style.display = (type === 'all' || card.classList.contains(type)) ? 'block' : 'none';
+  });
+}
+</script>
+
+</body>
+</html>
