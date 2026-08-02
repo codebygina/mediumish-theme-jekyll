@@ -1,35 +1,161 @@
 # Site
-name: "Mediumish"
-title: "Mediumish"
-description: "Jekyll template, Medium styled, free for bloggers."
-logo: 'assets/images/logo.png'
+name: "The Write Ahead Log"
+title: "The Write Ahead Log"
+description: "Platform and Product Engineering Journal"
+logo: 'assets/images/plf-logo.svg'
 favicon: 'assets/images/logo.png'
-baseurl: /mediumish-theme-jekyll
-google_analytics: 'UA-46278016-1'
-disqus: 'demowebsite'
-mailchimp-list: 'https://wowthemes.us11.list-manage.com/subscribe/post?u=8aeb20a530e124561927d3bd8&amp;id=8c3d2d214b'
+baseurl: '/blog'
+google_analytics: 'G-PWW2W71JX1'
+#disqus: 'demowebsite'
+mailchimp-list: 'https://platformatory.us17.list-manage.com/subscribe/post?u=8cc2e44e80300ae193f198bcc&amp;id=6246b12a61'
 include: ["_pages"]
 permalink: /:title/
 
 # Authors
 authors:
-  sal:
-    name: Sal
-    display_name: Sal
-    gravatar: e56154546cf4be74e393c62d1ae9f9d4
-    email: wowthemesnet@gmail.com
-    web: https://www.wowthemes.net
-    twitter: https://twitter.com/wowthemesnet
-    description: "Author of Mediumish, a Bootstrap Medium styled template available for WordPress, HTML, Ghost and Jekyll. You are currently previewing Jekyll template demo."
-  john:
-    name: John
-    display_name: John    
+  p6:
+    name: pavan
+    display_name: Pavan Keshavamurthy
+    gravatar: a92e3c1140c93b65879c69ecf47bb1b5
+    email: pavan@platformatory.io
+    web: https://platformatory.io
+    twitter: https://twitter.com/platformatory
+    description: "Cofounder at Platformatory. Pavan has handyman experience around systems programming, data, infrastructure and running tech consulting gigs"
+  badri:
+    name: badri
+    display_name: Lakshminarasimhan Parthasarathy    
+    avatar: 'assets/images/lakshmi.jpg'
+    gravatar: b1cc14991db7a456fcd761680bbc8f81
+    email: lakshmi@platformatory.io
+    web: https://www.platformatory.io
+    twitter: https://twitter.com/platformatory
+    description: "Principal Engineer at Platformatory; Lakshmi comes with the triad of full stack development, operations and data experience"
+  dasa:
+    name: dasa
+    display_name: Dasa Sathyan
     avatar: 'assets/images/avatar.png'
     gravatar: b1cc14991db7a456fcd761680bbc8f81
-    email: wowthemesnet@gmail.com
-    web: https://www.wowthemes.net
-    twitter: https://twitter.com/wowthemesnet
-    description: "This is the author box. Write a short description of the author here. You are currently previewing Mediumish demo, a Jekyll template compatible with Github pages."
+    email: srikanth@platformatory.io
+    web: https://www.platformatory.io
+    twitter: https://twitter.com/platformatory
+    description: "Sr Consultant at Platformatory;"
+  ashwin:
+    name: ashwin
+    display_name: Ashwin Venkatesan
+    avatar: 'assets/images/avatar.png'
+    gravatar: b1cc14991db7a456fcd761680bbc8f81
+    email: ashwin@platformatory.io
+    web: https://www.platformatory.io
+    twitter: https://twitter.com/platformatory
+    description: "Platform Engineer at Platformatory specialzing in streaming; Ashwin has previously dabbled in data science, machine learning and predicting box office success for Tollywood movies"
+  venkatesh:
+    name: venkatesh
+    display_name: Venkatesh Keshavamurthy
+    avatar: 'assets/images/avatar.png'
+    gravatar: b1cc14991db7a456fcd761680bbc8f81
+    email: srikanth@platformatory.io
+    web: https://www.platformatory.io
+    twitter: https://twitter.com/platformatory
+    description: "Data Engineer at Platformatory;"
+  avinash:
+    name: avinash
+    display_name: Avinash Upadhyaya
+    avatar: 'assets/images/avatar.png'
+    gravatar: b1cc14991db7a456fcd761680bbc8f81
+    email: avinash@platformatory.io
+    web: https://www.platformatory.io
+    twitter: https://twitter.com/platformatory
+    description: "Platform Engineer at Platformatory specializing in Infrastructure; Avinash is an avid technical evangelist advocating for open source technologies in the local communities through meetups and conferences. He is a Kong Champion and a Confluent Community Catalyst. Apart from consulting, Avinash is an open source contributor with contributions to various projects in the CNCF ecosystem."
+  raghav:
+      name: raghav
+      display_name: Raghavendran Nehru
+      avatar: 'assets/images/avatar.png'
+      gravatar: b1cc14991db7a456fcd761680bbc8f81
+      email: raghav@platformatory.com
+      web: https://www.platformatory.io
+      twitter: https://twitter.com/platformatory
+      description: "Director & Practitioner, North America;"
+  Shivaprakash:
+      name: Shivaprakash Akki
+      display_name: Shivaprakash Akki
+      avatar: 'assets/images/shiva.png'
+      gravatar: b1cc14991db7a456fcd761680bbc8f81
+      email: akkishiva@platformatory.com
+      web: https://www.platformatory.io
+      twitter: https://twitter.com/platformatory
+      description: "Data Platform Engineer at Platformatory, specializing in Site Reliability Engineering (SRE) and Infrastructure. This role involves building and managing reliable systems to ensure high performance and smooth operations."
+  Arun:
+      name: Arun B Bhat
+      display_name: Arun B Bhat
+      avatar: 'assets/images/arun.png'
+      gravatar: b1cc14991db7a456fcd761680bbc8f81
+      email: arun@platformatory.io
+      web: https://www.platformatory.io
+      twitter: https://twitter.com/platformatory
+      description: "SRE Team Lead at Platformatory"
+  Sathishkumar:
+      name: sathishkumar
+      display_name: Sathishkumar Venkatesan
+      avatar: 'assets/images/avatar.png'
+      gravatar: b1cc14991db7a456fcd761680bbc8f81
+      email: sathish@platformatory.com
+      web: https://www.platformatory.io
+      twitter: https://twitter.com/platformatory
+      description: "Full-Stack Engineer and Practitioner."
+  Subramanya:
+      name: Subramanya Madhyastha
+      display_name: Subramanya Madhyastha
+      avatar: 'assets/images/subramanya_1.jpg'
+      gravatar: b1cc14991db7a456fcd761680bbc8f81
+      email: subramanya@platformatory.io
+      web: https://www.platformatory.io
+      twitter: https://twitter.com/platformatory
+      description: "Devops Engineer at Platformatory specializing in Site Reliability Engineeing and Infrastructure."
+  Vikhyat:
+      name: Vikhyat Shetty
+      display_name: Vikhyat Shetty
+      avatar: 'assets/images/vikhyat.jpg'
+      gravatar: b1cc14991db7a456fcd761680bbc8f81
+      email: vikhyat@platformatory.com
+      web: https://www.platformatory.io
+      twitter: https://twitter.com/platformatory
+      description: "DevOps/SRE at Platformatory"
+  Zeenia:
+    name: Zeenia
+    display_name: Zeenia Gupta
+    avatar: 'assets/images/girl_avatar.jpg'
+    gravatar: b1cc14991db7a456fcd761680bbc8f81
+    email: zeenia@platformatory.com
+    web: https://www.platformatory.io
+    twitter: https://twitter.com/platformatory
+    description: "DevOps engineer at Platformatory specializing in Site Reliability Engineeing (SRE) and Infrastructure. The role involves managing the infrastructre and make sure the cluster are working fine."
+  ShriVeena:
+    name: Shri Veena M P
+    display_name: Shri Veena M P
+    avatar: 'assets/images/girl_avatar_2.jpg'
+    gravatar: b1cc14991db7a456fcd761680bbc8f81
+    email: shriveens@platformatory.com
+    web: https://www.platformatory.io
+    twitter: https://twitter.com/platformatory
+    description: "Data Engineer at Platformatory responsible for designing and building real-time data infrastructure. Works on end-to-end streaming pipelines, cloud infrastructure provisioning, and analytics dashboards, enabling real-time insights across the platform."
+  Balaji:
+    name: Balaji K
+    display_name: Balaji K
+    avatar: 'assets/images/balaji.png'
+    gravatar: b1cc14991db7a456fcd761680bbc8f81
+    email: balaji@platformatory.com
+    web: https://www.platformatory.io
+    twitter: https://twitter.com/platformatory
+    description: "Lead Consultant at Platformatory"
+  Ashmith:
+    name: Ashmith
+    display_name: Ashmith N Shetty
+    avatar: 'assets/images/avatar.png'
+    gravatar: b1cc14991db7a456fcd761680bbc8f81
+    email: ashmith@platformatory.com
+    web: https://www.platformatory.io
+    twitter: https://twitter.com/platformatory
+    description: "AI & ML Intern at Platformatory."
 
 # Plugins
 plugins:
@@ -48,7 +174,7 @@ jekyll-archives:
     category: '/category/:name/'
     
 # Pagination 
-paginate: 6
+paginate: 9
 paginate_path: /page:num/
     
 # Other
@@ -62,9 +188,9 @@ kramdown:
       line_numbers: true
 
 # Adsense (change to "enabled" to activate, also your client id and ad slot. Create a new ad unit from your Adsense account to get the slot.)
-adsense: "disabled"
-adsense-data-ad-client: "ca-pub-3412143450191416"
-adsense-data-ad-slot: "1363087678"
+#adsense: "disabled"
+#adsense-data-ad-client: "ca-pub-3412143450191416"
+#adsense-data-ad-slot: "1363087678"
 
 # Lazy Images ("enabled" or "disabled")
 lazyimages: "disabled"
